@@ -1,1 +1,1 @@
-생각거리
+[생각거리](https://github.com/f-lab-edu/planB/wiki/%EC%83%9D%EA%B0%81%EA%B1%B0%EB%A6%AC)
