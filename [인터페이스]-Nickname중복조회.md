@@ -1,1 +1,0 @@
-![Nickname중복조회](https://user-images.githubusercontent.com/15783027/137760205-940ee636-64fe-4aec-a6c9-9059e04dff14.PNG)
