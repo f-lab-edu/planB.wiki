@@ -1,6 +1,7 @@
 ### nickname 중복조회
 ---
 * Request URI : /members/existence
+* Request Http Method : GET
 * Request Parameter : nickname
 * Request URI sample : /members/existence?nickname=테스터
 ---
