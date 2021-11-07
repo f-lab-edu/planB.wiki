@@ -1,6 +1,7 @@
 ### memberId 중복조회
 ---
 * Request URI : /members/existence
+* Request Http Method : POST
 * Request Parameter : memberId
 * Request URI sample : /members/existence?memberId=test
 ---
