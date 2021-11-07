@@ -1,4 +1,4 @@
-### memberId중복조회
+### memberId 중복조회
 ---
 * Request URI : /members/existence
 * Request Parameter : memberId
