@@ -11,9 +11,8 @@
 dept1 | dept2 | dept3 | description | value | note
 ---- | ---- | ---- | ---- | ---- | ----
 timestamp |  |  | 응답일시 | string | yyyy-MM-dd HH24:mm:ss
-body |  |  | 응답데이터 | object | 
-| | statusMessage | | 상태메세지 | string | 
-| | result| | 미사용여부 | boolean |
+| statusMessage |  | | 상태메세지 | string | 
+| data | | | 미사용여부 | boolean |
 
 * Response sample  
-{"timestamp":"2021-11-07 23:58:25","body":{"statusMessage":"인증에 성공하였습니다.","result":true}}
+{"timestamp":"2021-11-07 23:58:25","statusMessage":"인증에 성공하였습니다.","data":true}
