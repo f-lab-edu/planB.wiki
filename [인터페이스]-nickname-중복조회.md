@@ -12,7 +12,6 @@
 | ------------- | ----- | ----- | ----------- | ------- | ----------------------
 | timestamp     |       |       | 응답일시     | string  | yyyy-MM-dd HH24:mm:ss
 | statusMessage |       |       | 상태메세지   | string  | 
-| data          |       |       | 미사용여부   | boolean |
 
 * Response sample  
 {"timestamp":"2021-11-16 01:10:05","statusMessage":"인증에 성공하였습니다."}
