@@ -6,7 +6,7 @@
 * Request URI sample : /members/existence?nickname=테스터
 ---
 * Response Content-Type : application/json  
-1. Response body data (200 ok)
+1. Response body data (200 Ok)
 
 | dept1         | dept2 | dept3 | description | value   | note
 | ------------- | ----- | ----- | ----------- | ------- | ----------------------
@@ -17,7 +17,7 @@
 * Response sample  
 {"timestamp":"2021-11-16 01:10:05","statusMessage":"인증에 성공하였습니다."}
 
-2. Response body data (404 bad request)
+2. Response body data (400 Bad Request)
 
 | dept1         | dept2     | dept3 | description | value   | note
 | ------------- | --------- | ----- | ----------- | ------- | ----------------------
