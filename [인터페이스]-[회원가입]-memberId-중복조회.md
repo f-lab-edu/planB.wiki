@@ -1,9 +1,9 @@
 ### memberId 중복조회
 ---
-* Request URI : /members/existence
+* Request URI : /members/member-id
 * Request Http Method : GET
-* Request Parameter : memberId
-* Request URI sample : /members/existence?memberId=test
+* Request Parameter : check
+* Request URI sample : /members/member-id?check=test
 ---
 * Response Content-Type : application/json  
 1. Response body data (200 Ok)
