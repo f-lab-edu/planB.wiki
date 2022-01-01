@@ -15,3 +15,6 @@
 | introduction         | text         |             |             |         |        |          |                   | 가게소개        |
 | reg_dt               | timestamp    |             |             | Y       |        |          | current_timestamp | 등록일시        |
 | mod_dt               | timestamp    |             |             | Y       |        |          | current_timestamp | 수정일시        |
+
+---
+* business_id on delete casecade
