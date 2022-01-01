@@ -5,7 +5,7 @@
 | -------------------- | ------------ | ----------- | ----------- | ------- | ------ | -------- | ----------------- | -------------- |
 | id                   | bigint       | Y           |             | Y       | Y      | Y        |                   | ID             |
 | business_id          | bigint       |             | Y           | Y       |        |          |                   | 사업자정보 ID   |
-| star                 | char(1)      |             |             | Y       |        |          |                   | 별점           |
+| star                 | int          |             |             | Y       |        |          |                   | 별점           |
 | review               | text         |             |             |         |        |          |                   | 리뷰           |
 | member_id            | bigint       |             | Y           |         |        |          |                   | 회원기본정보 ID |
 | reg_dt               | timestamp    |             |             | Y       |        |          | current_timestamp | 등록일시        |
