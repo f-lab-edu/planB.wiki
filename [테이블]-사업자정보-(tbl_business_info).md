@@ -4,7 +4,7 @@
 | name   | type         | primary key | foreign key |not null | unique | auto inc | default           | comment        |
 | ------ | ------------ | ----------- | ----------- | ------- | ------ | -------- | ----------------- | -------------- |
 | id     | bigint       | Y           |             | Y       | Y      | Y        |                   | ID             |
-| name   | varchar(100) |             |             | Y       | Y      |          |                   | 상호명          |
+| name   | varchar(100) |             |             | Y       |        |          |                   | 상호명          |
 | owner  | varchar(48)  |             |             | Y       |        |          |                   | 대표자명        |
 | reg_no | char(12)     |             |             | Y       | Y      |          |                   | 사업자 등록번호  |
 | addr   | varchar(200) |             |             | Y       |        |          |                   | 사업자 주소     |
