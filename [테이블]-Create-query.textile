@@ -1,0 +1,160 @@
+create table if not exists planb.tbl_business_info
+(
+    id       bigint auto_increment comment 'ID'  primary key,
+    name     varchar(100)                        not null comment '상호명',
+    owner    varchar(48)                         not null comment '대표자명',
+    reg_no   char(12)                            not null comment '사업자 등록번호',
+    zip_code char(5)                             not null comment '우편번호',
+    addr     varchar(200)                        not null comment '사업자 주소',
+    tel      varchar(11)                         not null comment '전화번호',
+    reg_dt   timestamp default CURRENT_TIMESTAMP not null comment '등록일시',
+    mod_dt   timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
+    constraint tbl_business_info_id_uindex unique (id),
+    constraint tbl_business_info_reg_no_uindex unique (reg_no)
+) comment '사업자정보';
+
+create table if not exists planb.tbl_members
+(
+    id        bigint auto_increment comment 'ID'  primary key,
+    member_id varchar(24)                         not null comment '사용자 아이디',
+    passwd    varchar(60)                         not null comment '비밀번호',
+    nickname  varchar(48)                         not null comment '닉네임',
+    tel       varchar(11)                         not null comment '전화번호',
+    email     varchar(100)                        null comment '이메일',
+    reg_dt    timestamp default CURRENT_TIMESTAMP not null comment '등록일시',
+    mod_dt    timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
+    constraint member_id unique (member_id),
+    constraint nickname unique (nickname)
+) comment '회원정보';
+
+create table if not exists planb.tbl_member_address
+(
+    id        bigint auto_increment comment 'ID'  primary key,
+    member_id bigint                              not null comment '회원기본정보 ID',
+    zip_code  char(5)                             not null comment '우편번호',
+    alias     varchar(30)                         null comment '별칭',
+    address   varchar(100)                        not null comment '주소',
+    reg_dt    timestamp default CURRENT_TIMESTAMP null comment '등록일시',
+    mod_dt    timestamp default CURRENT_TIMESTAMP null on update CURRENT_TIMESTAMP comment '수정일시',
+    constraint tbl_member_address_tbl_members_id_fk foreign key (member_id) references planb.tbl_members (id) on delete cascade
+) comment '회원 배달주소';
+
+create index tbl_members_id_index on planb.tbl_members (id);
+
+create table if not exists planb.tbl_shop_info
+(
+    id               bigint auto_increment comment 'ID'  primary key,
+    business_id      bigint                              not null comment '사업자정보 ID',
+    delivery_area    varchar(200)                        not null comment '배달지역',
+    min_cooking_time char(2)                             not null comment '최소조리시간',
+    max_cooking_time char(2)                             not null comment '최대조리시간',
+    tip              int                                 not null comment '배달팁',
+    introduction     text                                null comment '가게소개',
+    reg_dt           timestamp default CURRENT_TIMESTAMP not null comment '등록일시',
+    mod_dt           timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
+    constraint tbl_shop_info_business_id_uindex unique (business_id),
+    constraint tbl_shop_info_id_uindex unique (id),
+    constraint tbl_shop_info_tbl_business_info_id_fk foreign key (business_id) references planb.tbl_business_info (id) on update cascade on delete cascade
+) comment '가게정보';
+
+create table if not exists planb.tbl_category
+(
+    id       bigint auto_increment comment 'ID'  primary key,
+    shop_id  bigint                              not null comment '가게 ID',
+    category varchar(255)                        not null comment '카테고리명',
+    reg_dt   timestamp default CURRENT_TIMESTAMP not null comment '등록일시',
+    mod_dt   timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
+    constraint tbl_category_tbl_shop_info_id_fk foreign key (shop_id) references planb.tbl_shop_info (id) on delete cascade
+) comment '카테고리';
+
+create table if not exists planb.tbl_review
+(
+    id        bigint auto_increment comment 'ID'  primary key,
+    shop_id   bigint                              not null comment '사업자정보 ID',
+    star      int                                 not null comment '별점',
+    review    text                                null comment '리뷰',
+    member_id bigint                              null comment '회원기본정보 ID',
+    reg_dt    timestamp default CURRENT_TIMESTAMP not null comment '등록일시',
+    mod_dt    timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
+    constraint tbl_review_id_uindex unique (id),
+    constraint tbl_review_tbl_members_id_fk foreign key (member_id) references planb.tbl_members (id) on update cascade on delete set null,
+    constraint tbl_review_tbl_shop_info_id_fk foreign key (shop_id) references planb.tbl_shop_info (id) on update cascade on delete cascade
+) comment '리뷰정보';
+
+create table if not exists planb.tbl_shop_dayoff
+(
+    shop_id bigint not null comment '가게 ID',
+    day     int    not null comment '휴일(0:일요일~6:토요일)',
+    constraint tbl_shop_dayoff_pk unique (shop_id, day),
+    constraint tbl_shop_dayoff_tbl_shop_info_id_fk foreign key (shop_id) references planb.tbl_shop_info (id) on delete cascade
+) comment '가게휴일정보';
+
+create table if not exists planb.tbl_shop_menu
+(
+    id          bigint auto_increment comment 'ID'  primary key,
+    shop_id     bigint                              not null comment '가게 ID',
+    category_id bigint                              null comment '카테고리 ID',
+    menu        varchar(255)                        not null comment '메뉴명',
+    price       int                                 not null comment '가격',
+    reg_dt      timestamp default CURRENT_TIMESTAMP not null comment '등록일시',
+    mod_dt      timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
+    constraint tbl_shop_menu_tbl_category_id_fk foreign key (category_id) references planb.tbl_category (id) on delete set null,
+    constraint tbl_shop_menu_tbl_shop_info_id_fk foreign key (shop_id) references planb.tbl_shop_info (id) on delete cascade
+) comment '메뉴';
+
+create table if not exists planb.tbl_menu_option
+(
+    id          bigint auto_increment comment 'ID'  primary key,
+    menu_id     bigint                              not null comment '메뉴 ID',
+    option_name varchar(255)                        not null comment '옵션명',
+    price       int                                 not null comment '옵션 가격',
+    reg_dt      timestamp default CURRENT_TIMESTAMP not null comment '등록일시',
+    mod_dt      timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
+    constraint tbl_menu_option_tbl_shop_menu_id_fk foreign key (menu_id) references planb.tbl_shop_menu (id) on delete cascade
+) comment '메뉴 옵션';
+
+create table if not exists planb.tbl_shop_working_day
+(
+    shop_id              bigint not null comment '가게 ID',
+    day                  int    not null comment '업무일(0:일요일~6:토요일)',
+    operation_start_time time   not null comment '영업시작시간',
+    operation_end_time   time   not null comment '영업종료시간',
+    constraint tbl_shop_working_day_pk unique (shop_id, day),
+    constraint tbl_shop_workingday_tbl_shop_info_id_fk foreign key (shop_id) references planb.tbl_shop_info (id) on delete cascade
+) comment '가게업무일정보';
+
+create table if not exists planb.tbl_subscription
+(
+    id                bigint auto_increment comment 'ID'  primary key,
+    member_id         bigint                              not null comment '회원기본정보 ID',
+    shop_id           bigint                              not null comment ' 가게 ID',
+    address_id        bigint                              not null comment '회원배달주소 ID',
+    subscription_day  int                                 not null comment '구독 요일',
+    subscription_time time                                not null comment '구독 시간',
+    reg_dt            timestamp default CURRENT_TIMESTAMP not null comment '등록일시',
+    mod_dt            timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
+    constraint tbl_subscription_member_id_shop_id_day_time_uindex unique (member_id, shop_id, subscription_day, subscription_time),
+    constraint tbl_subscribe_tbl_members_id_fk foreign key (member_id) references planb.tbl_members (id) on delete cascade,
+    constraint tbl_subscription_tbl_member_address_id_fk foreign key (address_id) references planb.tbl_member_address (id) on delete cascade,
+    constraint tbl_subscription_tbl_shop_info_id_fk foreign key (shop_id) references planb.tbl_shop_info (id) on delete cascade
+) comment '구독정보';
+
+create table if not exists planb.tbl_subscription_menu
+(
+    subscription_id bigint not null comment '구독정보 ID',
+    menu_id         bigint not null comment '메뉴 ID',
+    constraint tbl_subscription_menu_pk unique (subscription_id, menu_id),
+    constraint tbl_subscription_menu_tbl_shop_menu_id_fk foreign key (menu_id) references planb.tbl_shop_menu (id) on delete cascade,
+    constraint tbl_subscription_menu_tbl_subscription_id_fk foreign key (subscription_id) references planb.tbl_subscription (id) on delete cascade
+) comment '구독메뉴';
+
+create table if not exists planb.tbl_subscription_menu_option
+(
+    subscription_id      bigint not null comment '구독정보 ID',
+    subscription_menu_id bigint not null comment '구독메뉴 ID',
+    menu_option_id       bigint not null comment '메뉴옵션 ID',
+    constraint tbl_subscription_menu_option_pk unique (subscription_id, subscription_menu_id, menu_option_id),
+    constraint tbl_subscription_menu_option_tbl_menu_option_id_fk foreign key (menu_option_id) references planb.tbl_menu_option (id) on delete cascade,
+    constraint tbl_subscription_menu_option_tbl_subscription_menu_id_fk foreign key (subscription_id, subscription_menu_id) references planb.tbl_subscription_menu (subscription_id, menu_id) on delete cascade
+) comment '구독메뉴옵션';
+
