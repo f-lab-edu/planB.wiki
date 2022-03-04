@@ -45,13 +45,14 @@ create table if not exists planb.tbl_shop_info
 (
     id               bigint auto_increment comment 'ID'  primary key,
     business_id      bigint                              not null comment '사업자정보 ID',
+    shop_name        varchar(255)                        not null comment '가게명',
     delivery_area    varchar(200)                        not null comment '배달지역',
     min_cooking_time char(2)                             not null comment '최소조리시간',
     max_cooking_time char(2)                             not null comment '최대조리시간',
     tip              int                                 not null comment '배달팁',
     introduction     text                                null comment '가게소개',
     reg_dt           timestamp default CURRENT_TIMESTAMP not null comment '등록일시',
-    mod_dt           timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
+    mod_dt           timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP,
     constraint tbl_shop_info_business_id_uindex unique (business_id),
     constraint tbl_shop_info_id_uindex unique (id),
     constraint tbl_shop_info_tbl_business_info_id_fk foreign key (business_id) references planb.tbl_business_info (id) on update cascade on delete cascade
