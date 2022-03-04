@@ -35,27 +35,25 @@ create table if not exists planb.tbl_member_address
     alias     varchar(30)                         null comment '별칭',
     address   varchar(100)                        not null comment '주소',
     reg_dt    timestamp default CURRENT_TIMESTAMP null comment '등록일시',
-    mod_dt    timestamp default CURRENT_TIMESTAMP null on update CURRENT_TIMESTAMP comment '수정일시',
+    mod_dt    timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
     constraint tbl_member_address_tbl_members_id_fk foreign key (member_id) references planb.tbl_members (id) on delete cascade
 ) comment '회원 배달주소';
 
-create index tbl_members_id_index on planb.tbl_members (id);
+create index tbl_members_id_index
+    on planb.tbl_members (id);
 
 create table if not exists planb.tbl_shop_info
 (
     id               bigint auto_increment comment 'ID'  primary key,
-    business_id      bigint                              not null comment '사업자정보 ID',
-    shop_name        varchar(255)                        not null comment '가게명',
     delivery_area    varchar(200)                        not null comment '배달지역',
     min_cooking_time char(2)                             not null comment '최소조리시간',
     max_cooking_time char(2)                             not null comment '최대조리시간',
     tip              int                                 not null comment '배달팁',
     introduction     text                                null comment '가게소개',
     reg_dt           timestamp default CURRENT_TIMESTAMP not null comment '등록일시',
-    mod_dt           timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP,
-    constraint tbl_shop_info_business_id_uindex unique (business_id),
+    mod_dt           timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
     constraint tbl_shop_info_id_uindex unique (id),
-    constraint tbl_shop_info_tbl_business_info_id_fk foreign key (business_id) references planb.tbl_business_info (id) on update cascade on delete cascade
+    constraint tbl_shop_info_tbl_business_info_id_fk foreign key (id) references planb.tbl_business_info (id) on delete cascade
 ) comment '가게정보';
 
 create table if not exists planb.tbl_category
@@ -79,7 +77,7 @@ create table if not exists planb.tbl_review
     mod_dt    timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
     constraint tbl_review_id_uindex unique (id),
     constraint tbl_review_tbl_members_id_fk foreign key (member_id) references planb.tbl_members (id) on update cascade on delete set null,
-    constraint tbl_review_tbl_shop_info_id_fk foreign key (shop_id) references planb.tbl_shop_info (id) on update cascade on delete cascade
+    constraint tbl_review_tbl_shop_info_id_fk foreign key (shop_id) references planb.tbl_shop_info (id) on delete cascade
 ) comment '리뷰정보';
 
 create table if not exists planb.tbl_shop_dayoff
@@ -121,7 +119,7 @@ create table if not exists planb.tbl_shop_working_day
     operation_start_time time   not null comment '영업시작시간',
     operation_end_time   time   not null comment '영업종료시간',
     constraint tbl_shop_working_day_pk unique (shop_id, day),
-    constraint tbl_shop_workingday_tbl_shop_info_id_fk foreign key (shop_id) references planb.tbl_shop_info (id) on delete cascade
+    constraint tbl_shop_working_day_tbl_shop_info_id_fk foreign key (shop_id) references planb.tbl_shop_info (id) on delete cascade
 ) comment '가게업무일정보';
 
 create table if not exists planb.tbl_subscription
@@ -158,4 +156,3 @@ create table if not exists planb.tbl_subscription_menu_option
     constraint tbl_subscription_menu_option_tbl_menu_option_id_fk foreign key (menu_option_id) references planb.tbl_menu_option (id) on delete cascade,
     constraint tbl_subscription_menu_option_tbl_subscription_menu_id_fk foreign key (subscription_id, subscription_menu_id) references planb.tbl_subscription_menu (subscription_id, menu_id) on delete cascade
 ) comment '구독메뉴옵션';
-
