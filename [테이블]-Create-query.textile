@@ -44,7 +44,7 @@ create index tbl_members_id_index
 
 create table if not exists planb.tbl_shop_info
 (
-    id               bigint auto_increment comment 'ID'  primary key,
+    id               bigint                              not null comment 'ID' primary key,
     delivery_area    varchar(200)                        not null comment '배달지역',
     min_cooking_time char(2)                             not null comment '최소조리시간',
     max_cooking_time char(2)                             not null comment '최대조리시간',
@@ -52,7 +52,6 @@ create table if not exists planb.tbl_shop_info
     introduction     text                                null comment '가게소개',
     reg_dt           timestamp default CURRENT_TIMESTAMP not null comment '등록일시',
     mod_dt           timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
-    constraint tbl_shop_info_id_uindex unique (id),
     constraint tbl_shop_info_tbl_business_info_id_fk foreign key (id) references planb.tbl_business_info (id) on delete cascade
 ) comment '가게정보';
 
@@ -83,7 +82,7 @@ create table if not exists planb.tbl_review
 create table if not exists planb.tbl_shop_dayoff
 (
     shop_id bigint not null comment '가게 ID',
-    day     int    not null comment '휴일(0:일요일~6:토요일)',
+    day     int    not null comment '휴일(1:일요일~7:토요일)',
     constraint tbl_shop_dayoff_pk unique (shop_id, day),
     constraint tbl_shop_dayoff_tbl_shop_info_id_fk foreign key (shop_id) references planb.tbl_shop_info (id) on delete cascade
 ) comment '가게휴일정보';
@@ -115,7 +114,7 @@ create table if not exists planb.tbl_menu_option
 create table if not exists planb.tbl_shop_working_day
 (
     shop_id              bigint not null comment '가게 ID',
-    day                  int    not null comment '업무일(0:일요일~6:토요일)',
+    day                  int    not null comment '업무일(1:월요일~7:일요일)',
     operation_start_time time   not null comment '영업시작시간',
     operation_end_time   time   not null comment '영업종료시간',
     constraint tbl_shop_working_day_pk unique (shop_id, day),
@@ -144,7 +143,7 @@ create table if not exists planb.tbl_subscription_menu
     menu_id         bigint not null comment '메뉴 ID',
     constraint tbl_subscription_menu_pk unique (subscription_id, menu_id),
     constraint tbl_subscription_menu_tbl_shop_menu_id_fk foreign key (menu_id) references planb.tbl_shop_menu (id) on delete cascade,
-    constraint tbl_subscription_menu_tbl_subscription_id_fk foreign key (subscription_id) references planb.tbl_subscription (id) on delete cascade
+    constraint tbl_subscription_menu_tbl_subscription_id_fk foreign key (subscription_id) references planb.tbl_subscription (id)on delete cascade
 ) comment '구독메뉴';
 
 create table if not exists planb.tbl_subscription_menu_option
