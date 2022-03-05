@@ -157,7 +157,7 @@ create table if not exists planb.tbl_subscription_menu_option
 ) comment '구독메뉴옵션';
 
 
--- -------------- ShedLock
+&#45;&#45; &#45;&#45;&#45;&#45;&#45; ShedLock
 CREATE TABLE planb.shedlock
 (
     name       VARCHAR(64)  NOT NULL,
@@ -167,7 +167,7 @@ CREATE TABLE planb.shedlock
     PRIMARY KEY (name)
 );
 
--- -------------- Spring Batch
+&#45;&#45; &#45;&#45;&#45;&#45;&#45; Spring Batch
 create table if not exists planb.BATCH_JOB_EXECUTION_SEQ
 (
     ID         bigint not null,
