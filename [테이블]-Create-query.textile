@@ -22,6 +22,7 @@ create table if not exists planb.tbl_members
     nickname  varchar(48)                         not null comment '닉네임',
     tel       varchar(11)                         not null comment '전화번호',
     email     varchar(100)                        null comment '이메일',
+    fcm_token text                                null comment 'FCM Token',
     reg_dt    timestamp default CURRENT_TIMESTAMP not null comment '등록일시',
     mod_dt    timestamp default CURRENT_TIMESTAMP not null on update CURRENT_TIMESTAMP comment '수정일시',
     constraint member_id unique (member_id),
